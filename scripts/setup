@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+PROJECT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
+MISE_BIN="/usr/local/bin/mise"
+
+"$MISE_BIN" trust "$PROJECT_DIR/mise.toml"
+cd "$PROJECT_DIR"
+"$MISE_BIN" install
+
+curl -fsSL 'https://azurecliprod.blob.core.windows.net/$root/deb_install.sh' | sudo bash
